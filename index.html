@@ -3,60 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Copiar Alias</title>
+  <title>Datos para Transferir</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f3f4f6;
-      color: #1f2937;
+      background-color: #f4f6f9;
+      color: #1e293b;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
-      gap: 20px;
+      padding: 24px 16px;
+      gap: 16px;
     }
     .header {
       text-align: center;
-      max-width: 360px;
+      max-width: 380px;
+      width: 100%;
+    }
+    .car-icon {
+      width: 84px;
+      height: auto;
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #334155;
+      background-color: #e2e8f0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
     h1 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
-      color: #111827;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
     }
     .subtitulo {
-      font-size: 0.95rem;
-      color: #6b7280;
+      font-size: 0.92rem;
+      color: #64748b;
     }
     .card {
       background: #ffffff;
-      padding: 24px;
-      border-radius: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      text-align: center;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
     }
     .etiqueta {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: #6b7280;
-      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+      color: #475569;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .etiqueta::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #2563eb;
+      display: inline-block;
     }
     .alias-box {
-      background-color: #eff6ff;
-      border: 2px dashed #3b82f6;
+      background-color: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
       border-radius: 12px;
-      padding: 14px;
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #1d4ed8;
-      margin-bottom: 16px;
+      padding: 14px 16px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 14px;
+      text-align: center;
       word-break: break-all;
       user-select: all;
     }
@@ -65,12 +96,15 @@
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      padding: 14px;
+      padding: 14px 16px;
       width: 100%;
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1.02rem;
+      font-weight: 700;
       cursor: pointer;
       transition: background-color 0.2s, transform 0.1s;
+    }
+    button:hover {
+      background-color: #1d4ed8;
     }
     button:active {
       transform: scale(0.98);
@@ -78,36 +112,64 @@
     button.copiado {
       background-color: #16a34a;
     }
+    .footer-card {
+      background: #ffffff;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      max-width: 380px;
+      width: 100%;
+      text-align: left;
+    }
+    .gracias {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
     .nota {
-      text-align: center;
-      font-size: 0.85rem;
-      color: #6b7280;
-      max-width: 340px;
+      font-size: 0.84rem;
+      color: #64748b;
       line-height: 1.4;
     }
   </style>
 </head>
 <body>
   <div class="header">
-    <h1>Datos para transferir</h1>
-    <p class="subtitulo">Elegí una opción y tocá el botón para copiar el alias</p>
+    <svg class="car-icon" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="8" y1="22" x2="22" y2="22" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="12" y1="30" x2="20" y2="30" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M28 36L34 20C35.5 16.5 39 14 43 14H74C78.5 14 82.5 16.5 84.5 20.5L92 26L104 29C107 29.8 109 32.5 109 35.6V41C109 42.7 107.7 44 106 44H99C99 39.6 95.4 36 91 36C86.6 36 83 39.6 83 44H47C47 39.6 43.4 36 39 36C34.6 36 31 39.6 31 44H28C26.3 44 25 42.7 25 41V39C25 37.5 26.2 36.3 28 36Z" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M39 18H56V27H35L39 18Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M61 18H73.5C76.2 18 78.6 19.4 80 21.7L83.5 27H61V18Z" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="39" cy="44" r="7.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="39" cy="44" r="3" fill="#cbd5e1"/>
+      <circle cx="91" cy="44" r="7.5" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="91" cy="44" r="3" fill="#cbd5e1"/>
+    </svg>
+    <div class="badge">Traslados y viajes</div>
+    <h1>Datos para Transferir</h1>
+    <p class="subtitulo">Tocá el botón para copiar el alias</p>
   </div>
 
-  <!-- Tarjeta 1: mp.atari -->
+  <!-- Tarjeta 1 -->
   <div class="card">
-    <div class="etiqueta">Opción 1</div>
+    <div class="etiqueta">Opción 1 · Mercado Pago</div>
     <div class="alias-box" id="alias1">mp.atari</div>
     <button onclick="copiarAlias('alias1', this)">Copiar Alias</button>
   </div>
 
-  <!-- Tarjeta 2: dustoro -->
+  <!-- Tarjeta 2 -->
   <div class="card">
-    <div class="etiqueta">Opción 2</div>
+    <div class="etiqueta">Opción 2 · Cuenta alternativa</div>
     <div class="alias-box" id="alias2">dustoro</div>
     <button onclick="copiarAlias('alias2', this)">Copiar Alias</button>
   </div>
 
-  <p class="nota">Luego abrí tu banco o billetera virtual y pegá el alias para transferir.</p>
+  <div class="footer-card">
+    <div class="gracias">¡Gracias por tu viaje!</div>
+    <p class="nota">Una vez copiado, abrí tu app bancaria o billetera virtual y pegá el alias para transferir.</p>
+  </div>
 
   <script>
     function copiarAlias(idElemento, btn) {
@@ -139,10 +201,11 @@
     }
 
     function mostrarExito(btn) {
+      const textoOriginal = btn.innerText;
       btn.innerText = '¡Alias copiado!';
       btn.classList.add('copiado');
       setTimeout(() => {
-        btn.innerText = 'Copiar Alias';
+        btn.innerText = textoOriginal;
         btn.classList.remove('copiado');
       }, 2500);
     }
